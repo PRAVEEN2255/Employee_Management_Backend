@@ -1,4 +1,5 @@
-from Manager_Management import *
+from REPOSITORIES.Manager_Management import *
+
 def manager():
     while True:
         name=input("Please enter your name: ").capitalize()

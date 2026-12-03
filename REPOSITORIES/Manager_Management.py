@@ -1,8 +1,8 @@
 import sqlite3 as sql
-from Employee_Management import *
+from REPOSITORIES.Employee_Management import *
 
 def manager_find(name,email):
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM manager WHERE name = ? AND email = ?",
                    (name, email))
@@ -44,7 +44,7 @@ def manager_felids(name):
 
 
 def leave_approving(name):
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     Apply = input("Enter Today Date (YYYY-MM-DD): ")
     cursor.execute("SELECT * FROM employeeLeaves WHERE Applied_date = ? AND status = ?",(Apply,"Pending"))
@@ -133,7 +133,7 @@ def leave_approving(name):
 
 
 def mark_attendance(name):
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     today = input("Enter Today Date (YYYY-MM-DD): ")
     cursor.execute("""
@@ -223,7 +223,7 @@ def assign_task(name):
 
     assigned_date = str(date.today())
 
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
 
     # Check employee exists

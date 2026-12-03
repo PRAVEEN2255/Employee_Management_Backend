@@ -1,7 +1,7 @@
 import _sqlite3 as sql
 from datetime import date
 def employee_find(name,email):
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     cursor.execute("SELECT * FROM employee WHERE name = ? AND email = ?",(name,email))
     e = cursor.fetchone()
@@ -11,7 +11,7 @@ def employee_find(name,email):
 
 
 def employee_insert(employeeID,e_name,email,Age,Department,Salary):
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     cursor.execute("INSERT INTO employee(employeeID,name,email,Age,Department,Salary) VALUES(?,?,?,?,?,?)",
                    (employeeID, e_name, email, Age, Department, Salary))
@@ -44,7 +44,7 @@ def apply_leave(name, email):
         to_date = input("Enter to date (YYYY-MM-DD): ")
         reason = input("Enter reason: ")
 
-        conn = sql.connect("employee.db")
+        conn = sql.connect("../DATABASE/employee.db")
         cursor = conn.cursor()
 
         cursor.execute("""
@@ -64,7 +64,7 @@ def apply_leave(name, email):
 
 
 def check_leave():
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     employee_ID = input("Enter your employee ID: ")
     cursor.execute("""SELECT * FROM employeeLeaves WHERE employeeID = ?""",(employee_ID,))
@@ -120,7 +120,7 @@ def employee_fields(name,email,employeeID):
 
 def check_attendance():
     eID = input("Enter your employee ID: ")
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -140,7 +140,7 @@ def check_attendance():
     conn.close()
 
 def wear_attendance(name,employeeID):
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
     today = str(date.today())
     cursor.execute("""
@@ -158,7 +158,7 @@ def wear_attendance(name,employeeID):
 
 def check_tasks(name):
 
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -212,7 +212,7 @@ def update_task_status(name):
         print("Invalid choice")
         return
 
-    conn = sql.connect("employee.db")
+    conn = sql.connect("../DATABASE/employee.db")
     cursor = conn.cursor()
 
     # Make sure this task belongs to this employee

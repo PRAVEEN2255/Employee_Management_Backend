@@ -1,4 +1,4 @@
-from Employee_Management import employee_find,employee_fields
+from REPOSITORIES.Employee_Management import employee_find,employee_fields
 def employee_verification():
     while True:
         employeeID = input("Enter your employeeID: ")

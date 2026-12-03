@@ -1,5 +1,6 @@
-from employee import employee_verification
-from Manager import *
+from ROLES.employee import employee_verification
+from ROLES.Manager import *
+
 print("=========================================")
 print(" Welcome TO Employee Management System ")
 print("=========================================\n")
